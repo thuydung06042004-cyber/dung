@@ -1,26 +1,194 @@
 @import "tailwindcss";
+@plugin "@tailwindcss/typography";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-brand-pink: #FDAACC;
+  --color-brand-blue: #9EC6DF;
+  --color-brand-gold: #EECB4D;
+  --color-surface: #FAFAFA;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* ============================================================
+   DARK MODE VARIABLES
+   ============================================================ */
+:root {
+  --bg-primary: #FDF9E7; /* Soft Paper Yellow */
+  --bg-secondary: #FFFFFF;
+  --bg-card: #FFFFFF;
+  --text-primary: #1A1A1A;
+  --text-secondary: #4A4A4A;
+  --text-muted: #888888;
+  --border-color: #000000;
+  --border-light: #e5e7eb;
+  --shadow-brutal: #000000;
+  --nav-bg: #FFFFFF;
+  --input-bg: #FFFFFF;
+}
+
+html.dark {
+  --bg-primary: #0D0D0D;
+  --bg-secondary: #1A1A1A;
+  --bg-card: #1A1A1A;
+  --text-primary: #F0F0F0;
+  --text-secondary: #AAAAAA;
+  --text-muted: #666666;
+  --border-color: #F0F0F0;
+  --border-light: #333333;
+  --shadow-brutal: #F0F0F0;
+  --nav-bg: #111111;
+  --input-bg: #222222;
+}
+
+* {
+  box-sizing: border-box;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  transition: background-color 0.2s ease, color 0.2s ease;
 }
+
+/* Dark mode general overrides */
+html.dark .bg-white { background-color: var(--bg-card) !important; }
+html.dark .bg-\[\#FAFAFA\] { background-color: var(--bg-primary) !important; }
+html.dark .bg-gray-50 { background-color: #161616 !important; }
+html.dark .bg-gray-100 { background-color: #222222 !important; }
+html.dark .bg-gray-200 { background-color: #2A2A2A !important; }
+html.dark .text-black { color: var(--text-primary) !important; }
+html.dark .text-gray-800 { color: #CCCCCC !important; }
+html.dark .text-gray-600 { color: #AAAAAA !important; }
+html.dark .text-gray-500 { color: #888888 !important; }
+html.dark .text-gray-400 { color: #666666 !important; }
+html.dark .border-black { border-color: var(--border-color) !important; }
+html.dark .border-gray-200 { border-color: var(--border-light) !important; }
+html.dark .shadow-\[8px_8px_0_0_\#000\] { box-shadow: 8px 8px 0 0 var(--shadow-brutal) !important; }
+html.dark .shadow-\[4px_4px_0_0_\#000\] { box-shadow: 4px 4px 0 0 var(--shadow-brutal) !important; }
+html.dark .shadow-\[12px_12px_0_0_\#000\] { box-shadow: 12px 12px 0 0 var(--shadow-brutal) !important; }
+html.dark nav { background-color: var(--nav-bg) !important; border-bottom-color: #333 !important; }
+html.dark input, html.dark textarea, html.dark select {
+  background-color: var(--input-bg) !important;
+  color: var(--text-primary) !important;
+  border-color: #444 !important;
+}
+html.dark .bg-black { background-color: var(--bg-card) !important; }
+html.dark .text-white { color: var(--text-primary) !important; }
+/* Exceptions: keep red/yellow/blue brand colors as-is in dark mode */
+html.dark .bg-\[\#FF3000\] { background-color: #FF3000 !important; }
+html.dark .bg-\[\#FF3000\] .text-white { color: #fff !important; }
+html.dark .bg-\[var\(--color-brand-gold\)\] { background-color: #b8962e !important; }
+html.dark .bg-\[var\(--color-brand-blue\)\] { background-color: #5a8fb0 !important; }
+
+/* Dark mode prose */
+html.dark .prose { color: #CCCCCC; }
+html.dark .prose h1, html.dark .prose h2, html.dark .prose h3 { color: #F0F0F0; }
+html.dark .prose a { color: #9EC6DF; }
+html.dark .prose pre { background: #1A1A1A; border-color: #444; }
+html.dark .prose code { color: #FDAACC; }
+
+/* ============================================================ */
+
+::selection {
+  background-color: var(--color-brand-pink);
+  color: white;
+}
+
+.dot-matrix {
+  background-image: radial-gradient(circle, var(--color-brand-blue) 1.5px, transparent 1.5px);
+  background-size: 32px 32px;
+  opacity: 0.4;
+}
+
+.noise-overlay {
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.05'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 9999;
+}
+
+/* Button Active Effects */
+button:active, a:active {
+  transform: scale(0.98) !important;
+}
+
+.shadow-brutal-active:active {
+  box-shadow: none !important;
+  transform: translate(2px, 2px) !important;
+}
+
+.hover-invert {
+  transition: all 0.4s ease;
+}
+
+.hover-invert:hover {
+  background-color: var(--color-brand-blue) !important;
+  color: #fff !important;
+  border-color: var(--color-brand-blue) !important;
+}
+
+.hover-invert:hover * {
+  color: #fff !important;
+}
+
+.vertical-text {
+  writing-mode: vertical-rl;
+}
+
+@keyframes float {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-12px); }
+  100% { transform: translateY(0px); }
+}
+
+.animate-float {
+  animation: float 5s ease-in-out infinite;
+}
+
+/* Scrollbar dark */
+html.dark ::-webkit-scrollbar { background: #111; }
+html.dark ::-webkit-scrollbar-thumb { background: #444; }
+
+/* ============================================================
+   LESSON CONTENT UTILITIES (For 8 PLUS Ecosystem)
+   ============================================================ */
+.lesson-card {
+  @apply bg-white dark:bg-zinc-900 border-4 border-black dark:border-white p-6 mb-8 shadow-[8px_8px_0_0_#000] dark:shadow-[8px_8px_0_0_rgba(255,255,255,0.1)];
+}
+
+.kitty-tip {
+  @apply bg-[#FDAACC] text-black border-4 border-black p-5 mb-8 relative overflow-hidden;
+}
+
+.kitty-tip::before {
+  content: 'KITTY’S SECRET';
+  @apply absolute top-0 right-0 bg-black text-white px-3 py-1 text-[10px] font-black uppercase tracking-widest;
+}
+
+.vocab-sticker {
+  @apply inline-block bg-[#9EC6DF] text-black border-2 border-black px-3 py-1 font-black uppercase text-xs mr-2 mb-2 hover:rotate-2 transition-transform;
+}
+
+.highlight-yellow {
+  @apply bg-[#EECB4D] px-1 font-bold;
+}
+
+.example-box {
+  @apply border-l-8 border-[#FF3000] pl-4 py-2 my-4 italic text-gray-700 dark:text-gray-300;
+}
+
+.gradient-title {
+  @apply text-transparent bg-clip-text bg-gradient-to-r from-[#FF3000] to-[#FDAACC] font-black uppercase;
+}
+
+@keyframes shimmer {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+.animate-shimmer {
+  animation: shimmer 2s infinite linear;
+}
+
+/* ============================================================ */
